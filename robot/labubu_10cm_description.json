@@ -1,0 +1,226 @@
+{
+  "_build": {
+    "robot_id": "labubu_10cm",
+    "urdf_path": "urdf/labubu_10cm/labubu_10cm.urdf",
+    "urdf_sha256": "dc51d58d9ee4a317aee0211d36719a29e97e214a9a90c8f18d8ae3cd453635a2",
+    "generator_version": 1,
+    "generated_at": "2026-07-21T08:24:52.751383+00:00"
+  },
+  "format_version": 2,
+  "robot": {
+    "id": "labubu_10cm",
+    "display_name": "Labubu 10cm",
+    "source": {
+      "type": "urdf",
+      "path": "urdf/labubu_10cm/labubu_10cm.urdf"
+    },
+    "root_link": "base_link"
+  },
+  "units": {
+    "angle": "radian",
+    "length": "meter",
+    "effort": "newton_meter",
+    "angular_velocity": "radian_per_second"
+  },
+  "joint_count": 6,
+  "joints": {
+    "joint_yaw": {
+      "type": "revolute",
+      "blender_object": "yaw_link",
+      "parent": "base_link",
+      "part": "body",
+      "side": "center",
+      "role": "joint_yaw",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0071401
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "default": 0.0,
+      "position_limited": true,
+      "limits": {
+        "lower": -1.57079632679,
+        "upper": 1.57079632679,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "joint_roll": {
+      "type": "revolute",
+      "blender_object": "roll_link",
+      "parent": "yaw_link",
+      "part": "body",
+      "side": "center",
+      "role": "joint_roll",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          1.5708,
+          0.0
+        ]
+      },
+      "default": 0.0,
+      "position_limited": true,
+      "limits": {
+        "lower": -0.349065850399,
+        "upper": 0.349065850399,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "joint_eye_left": {
+      "type": "revolute",
+      "blender_object": "eye_left_link",
+      "parent": "roll_link",
+      "part": "body",
+      "side": "center",
+      "role": "joint_eye_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin": {
+        "xyz": [
+          -0.04935,
+          0.00775,
+          0.02246
+        ],
+        "rpy": [
+          3.1416,
+          1.5708,
+          0.0
+        ]
+      },
+      "default": 0.0,
+      "position_limited": true,
+      "limits": {
+        "lower": -0.12,
+        "upper": 0.12,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "joint_eye_right": {
+      "type": "revolute",
+      "blender_object": "eye_right_link",
+      "parent": "roll_link",
+      "part": "body",
+      "side": "center",
+      "role": "joint_eye_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin": {
+        "xyz": [
+          -0.04935,
+          -0.00775,
+          0.02246
+        ],
+        "rpy": [
+          3.1416,
+          1.5708,
+          0.0
+        ]
+      },
+      "default": 0.0,
+      "position_limited": true,
+      "limits": {
+        "lower": -0.12,
+        "upper": 0.12,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "joint_arm_left": {
+      "type": "revolute",
+      "blender_object": "arm_left_link",
+      "parent": "base_link",
+      "part": "body",
+      "side": "center",
+      "role": "joint_arm_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin": {
+        "xyz": [
+          0.0028,
+          0.018,
+          -0.0126
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "default": 0.0,
+      "position_limited": true,
+      "limits": {
+        "lower": -1.57079632679,
+        "upper": 0.0,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "joint_arm_right": {
+      "type": "revolute",
+      "blender_object": "arm_right_link",
+      "parent": "base_link",
+      "part": "body",
+      "side": "center",
+      "role": "joint_arm_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin": {
+        "xyz": [
+          0.0028,
+          -0.018,
+          -0.0126
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "default": 0.0,
+      "position_limited": true,
+      "limits": {
+        "lower": 0.0,
+        "upper": 1.57079632679,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    }
+  }
+}

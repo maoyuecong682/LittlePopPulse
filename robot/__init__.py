@@ -1,0 +1,1 @@
+"""Labubu project configuration."""

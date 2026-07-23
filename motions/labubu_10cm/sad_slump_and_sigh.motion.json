@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "motion_id": "sad_slump_and_sigh",
+  "robot_profile": {
+    "robot_id": "labubu_10cm",
+    "profile_hash": "dc51d58d9ee4a317aee0211d36719a29e97e214a9a90c8f18d8ae3cd453635a2"
+  },
+  "units": {"position": "radian", "time": "microsecond"},
+  "joint_order": [
+    "joint_yaw", "joint_roll", "joint_eye_left", "joint_eye_right",
+    "joint_arm_left", "joint_arm_right"
+  ],
+  "poses": {
+    "idle": {
+      "name": "idle", "stop": true,
+      "joints": {
+        "joint_yaw": 0.0, "joint_roll": 0.0,
+        "joint_eye_left": 0.0, "joint_eye_right": 0.0,
+        "joint_arm_left": 0.0, "joint_arm_right": 0.0
+      }
+    },
+    "droop_start": {
+      "name": "droop_start", "stop": false,
+      "joints": {
+        "joint_yaw": -0.05, "joint_roll": -0.08,
+        "joint_eye_left": -0.015, "joint_eye_right": -0.012,
+        "joint_arm_left": -0.12, "joint_arm_right": 0.1
+      }
+    },
+    "sad_slump": {
+      "name": "sad_slump", "stop": true,
+      "joints": {
+        "joint_yaw": -0.1, "joint_roll": -0.18,
+        "joint_eye_left": -0.035, "joint_eye_right": -0.03,
+        "joint_arm_left": -0.22, "joint_arm_right": 0.18
+      }
+    },
+    "tiny_sigh": {
+      "name": "tiny_sigh", "stop": false,
+      "joints": {
+        "joint_yaw": 0.085, "joint_roll": 0.18,
+        "joint_eye_left": 0.028, "joint_eye_right": 0.025,
+        "joint_arm_left": -0.18, "joint_arm_right": 0.15
+      }
+    },
+    "deep_slump": {
+      "name": "deep_slump", "stop": true,
+      "joints": {
+        "joint_yaw": -0.13, "joint_roll": -0.23,
+        "joint_eye_left": -0.045, "joint_eye_right": -0.038,
+        "joint_arm_left": -0.3, "joint_arm_right": 0.25
+      }
+    }
+  },
+  "timeline": [
+    {"id": "sad_droop", "type": "transition", "from": "idle", "to": "droop_start", "duration_us": 800000},
+    {"id": "sad_slump_enter", "type": "transition", "from": "droop_start", "to": "sad_slump", "duration_us": 700000},
+    {"id": "sad_slump_hold", "type": "hold", "pose": "sad_slump", "duration_us": 600000},
+    {"id": "sad_sigh", "type": "repeat", "between": ["sad_slump", "tiny_sigh"], "count": 1, "half_cycle_us": 1050000},
+    {"id": "sad_deepen", "type": "transition", "from": "sad_slump", "to": "deep_slump", "duration_us": 500000},
+    {"id": "sad_deep_hold", "type": "hold", "pose": "deep_slump", "duration_us": 700000},
+    {"id": "sad_return", "type": "transition", "from": "deep_slump", "to": "idle", "duration_us": 900000}
+  ]
+}

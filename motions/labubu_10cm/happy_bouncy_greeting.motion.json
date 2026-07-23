@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "motion_id": "happy_bouncy_greeting",
+  "robot_profile": {
+    "robot_id": "labubu_10cm",
+    "profile_hash": "dc51d58d9ee4a317aee0211d36719a29e97e214a9a90c8f18d8ae3cd453635a2"
+  },
+  "units": {"position": "radian", "time": "microsecond"},
+  "joint_order": [
+    "joint_yaw", "joint_roll", "joint_eye_left", "joint_eye_right",
+    "joint_arm_left", "joint_arm_right"
+  ],
+  "poses": {
+    "idle": {
+      "name": "idle", "stop": true,
+      "joints": {
+        "joint_yaw": 0.0, "joint_roll": 0.0,
+        "joint_eye_left": 0.0, "joint_eye_right": 0.0,
+        "joint_arm_left": 0.0, "joint_arm_right": 0.0
+      }
+    },
+    "happy_left": {
+      "name": "happy_left", "stop": false,
+      "joints": {
+        "joint_yaw": -0.08, "joint_roll": -0.11,
+        "joint_eye_left": -0.025, "joint_eye_right": -0.025,
+        "joint_arm_left": -1.0, "joint_arm_right": 0.9
+      }
+    },
+    "happy_right": {
+      "name": "happy_right", "stop": false,
+      "joints": {
+        "joint_yaw": 0.07, "joint_roll": 0.11,
+        "joint_eye_left": 0.025, "joint_eye_right": 0.025,
+        "joint_arm_left": -0.82, "joint_arm_right": 1.08
+      }
+    },
+    "happy_finish": {
+      "name": "happy_finish", "stop": true,
+      "joints": {
+        "joint_yaw": 0.04, "joint_roll": -0.08,
+        "joint_eye_left": 0.02, "joint_eye_right": 0.02,
+        "joint_arm_left": -0.65, "joint_arm_right": 0.7
+      }
+    }
+  },
+  "timeline": [
+    {"id": "happy_enter", "type": "transition", "from": "idle", "to": "happy_left", "duration_us": 450000},
+    {"id": "happy_bounce", "type": "repeat", "between": ["happy_left", "happy_right"], "count": 2, "half_cycle_us": 220000},
+    {"id": "happy_settle", "type": "transition", "from": "happy_left", "to": "happy_finish", "duration_us": 280000},
+    {"id": "happy_hold", "type": "hold", "pose": "happy_finish", "duration_us": 350000},
+    {"id": "happy_return", "type": "transition", "from": "happy_finish", "to": "idle", "duration_us": 600000}
+  ]
+}

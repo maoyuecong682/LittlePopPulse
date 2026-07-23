@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "motion_id": "curious_peek_around",
+  "robot_profile": {
+    "robot_id": "labubu_10cm",
+    "profile_hash": "dc51d58d9ee4a317aee0211d36719a29e97e214a9a90c8f18d8ae3cd453635a2"
+  },
+  "units": {"position": "radian", "time": "microsecond"},
+  "joint_order": [
+    "joint_yaw", "joint_roll", "joint_eye_left", "joint_eye_right",
+    "joint_arm_left", "joint_arm_right"
+  ],
+  "poses": {
+    "idle": {
+      "name": "idle", "stop": true,
+      "joints": {
+        "joint_yaw": 0.0, "joint_roll": 0.0,
+        "joint_eye_left": 0.0, "joint_eye_right": 0.0,
+        "joint_arm_left": 0.0, "joint_arm_right": 0.0
+      }
+    },
+    "notice": {
+      "name": "notice", "stop": true,
+      "joints": {
+        "joint_yaw": 0.05, "joint_roll": 0.0,
+        "joint_eye_left": 0.065, "joint_eye_right": 0.06,
+        "joint_arm_left": -0.25, "joint_arm_right": 0.25
+      }
+    },
+    "peek_left": {
+      "name": "peek_left", "stop": false,
+      "joints": {
+        "joint_yaw": -0.3, "joint_roll": -0.045,
+        "joint_eye_left": -0.06, "joint_eye_right": -0.055,
+        "joint_arm_left": -0.26, "joint_arm_right": 0.2
+      }
+    },
+    "peek_right": {
+      "name": "peek_right", "stop": false,
+      "joints": {
+        "joint_yaw": 0.27, "joint_roll": 0.035,
+        "joint_eye_left": 0.05, "joint_eye_right": 0.06,
+        "joint_arm_left": -0.2, "joint_arm_right": 0.26
+      }
+    },
+    "closer_look": {
+      "name": "closer_look", "stop": true,
+      "joints": {
+        "joint_yaw": -0.1, "joint_roll": 0.2,
+        "joint_eye_left": -0.025, "joint_eye_right": -0.01,
+        "joint_arm_left": -0.38, "joint_arm_right": 0.36
+      }
+    }
+  },
+  "timeline": [
+    {"id": "curious_notice", "type": "transition", "from": "idle", "to": "notice", "duration_us": 400000},
+    {"id": "curious_notice_hold", "type": "hold", "pose": "notice", "duration_us": 250000},
+    {"id": "curious_peek_enter", "type": "transition", "from": "notice", "to": "peek_left", "duration_us": 350000},
+    {"id": "curious_left_hold_1", "type": "hold", "pose": "peek_left", "duration_us": 250000},
+    {"id": "curious_scan_right_1", "type": "transition", "from": "peek_left", "to": "peek_right", "duration_us": 1400000},
+    {"id": "curious_right_hold_1", "type": "hold", "pose": "peek_right", "duration_us": 250000},
+    {"id": "curious_scan_left_1", "type": "transition", "from": "peek_right", "to": "peek_left", "duration_us": 1400000},
+    {"id": "curious_left_hold_2", "type": "hold", "pose": "peek_left", "duration_us": 250000},
+    {"id": "curious_scan_right_2", "type": "transition", "from": "peek_left", "to": "peek_right", "duration_us": 1400000},
+    {"id": "curious_right_hold_2", "type": "hold", "pose": "peek_right", "duration_us": 250000},
+    {"id": "curious_scan_left_2", "type": "transition", "from": "peek_right", "to": "peek_left", "duration_us": 1400000},
+    {"id": "curious_closer", "type": "transition", "from": "peek_left", "to": "closer_look", "duration_us": 450000},
+    {"id": "curious_closer_hold", "type": "hold", "pose": "closer_look", "duration_us": 500000},
+    {"id": "curious_return", "type": "transition", "from": "closer_look", "to": "idle", "duration_us": 650000}
+  ]
+}

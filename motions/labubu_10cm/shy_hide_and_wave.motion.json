@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "motion_id": "shy_hide_and_wave",
+  "robot_profile": {
+    "robot_id": "labubu_10cm",
+    "profile_hash": "dc51d58d9ee4a317aee0211d36719a29e97e214a9a90c8f18d8ae3cd453635a2"
+  },
+  "units": {"position": "radian", "time": "microsecond"},
+  "joint_order": [
+    "joint_yaw", "joint_roll", "joint_eye_left", "joint_eye_right",
+    "joint_arm_left", "joint_arm_right"
+  ],
+  "poses": {
+    "idle": {
+      "name": "idle", "stop": true,
+      "joints": {
+        "joint_yaw": 0.0, "joint_roll": 0.0,
+        "joint_eye_left": 0.0, "joint_eye_right": 0.0,
+        "joint_arm_left": 0.0, "joint_arm_right": 0.0
+      }
+    },
+    "shy_cover": {
+      "name": "shy_cover", "stop": true,
+      "joints": {
+        "joint_yaw": -0.22, "joint_roll": -0.18,
+        "joint_eye_left": -0.055, "joint_eye_right": -0.04,
+        "joint_arm_left": -0.45, "joint_arm_right": 0.38
+      }
+    },
+    "peek_wave_left": {
+      "name": "peek_wave_left", "stop": false,
+      "joints": {
+        "joint_yaw": -0.18, "joint_roll": -0.17,
+        "joint_eye_left": -0.04, "joint_eye_right": -0.02,
+        "joint_arm_left": -0.35, "joint_arm_right": 0.82
+      }
+    },
+    "peek_wave_right": {
+      "name": "peek_wave_right", "stop": false,
+      "joints": {
+        "joint_yaw": -0.14, "joint_roll": -0.15,
+        "joint_eye_left": -0.025, "joint_eye_right": -0.01,
+        "joint_arm_left": -0.32, "joint_arm_right": 0.48
+      }
+    },
+    "shy_finish": {
+      "name": "shy_finish", "stop": true,
+      "joints": {
+        "joint_yaw": -0.16, "joint_roll": -0.18,
+        "joint_eye_left": -0.04, "joint_eye_right": -0.025,
+        "joint_arm_left": -0.28, "joint_arm_right": 0.3
+      }
+    }
+  },
+  "timeline": [
+    {"id": "shy_enter", "type": "transition", "from": "idle", "to": "shy_cover", "duration_us": 700000},
+    {"id": "shy_cover_hold", "type": "hold", "pose": "shy_cover", "duration_us": 300000},
+    {"id": "shy_reveal", "type": "transition", "from": "shy_cover", "to": "peek_wave_left", "duration_us": 350000},
+    {"id": "shy_wave", "type": "repeat", "between": ["peek_wave_left", "peek_wave_right"], "count": 2, "half_cycle_us": 280000},
+    {"id": "shy_settle", "type": "transition", "from": "peek_wave_left", "to": "shy_finish", "duration_us": 400000},
+    {"id": "shy_finish_hold", "type": "hold", "pose": "shy_finish", "duration_us": 500000},
+    {"id": "shy_return", "type": "transition", "from": "shy_finish", "to": "idle", "duration_us": 800000}
+  ]
+}

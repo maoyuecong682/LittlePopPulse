@@ -1,0 +1,6 @@
+{
+  "urdf": "urdf/labubu_10cm/labubu_10cm.urdf",
+  "description": "robot/labubu_10cm_description.json",
+  "scene": "blender/labubu_10cm_scene.blend",
+  "display_name": "Labubu 10cm"
+}

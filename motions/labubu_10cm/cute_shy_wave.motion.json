@@ -1,0 +1,245 @@
+{
+  "schema_version": "1.0",
+  "motion_id": "cute_shy_wave",
+  "robot_profile": {
+    "robot_id": "labubu_10cm",
+    "profile_hash": "dc51d58d9ee4a317aee0211d36719a29e97e214a9a90c8f18d8ae3cd453635a2"
+  },
+  "units": {
+    "position": "radian",
+    "time": "microsecond"
+  },
+  "joint_order": [
+    "joint_yaw",
+    "joint_roll",
+    "joint_eye_left",
+    "joint_eye_right",
+    "joint_arm_left",
+    "joint_arm_right"
+  ],
+  "poses": {
+    "ready": {
+      "name": "ready",
+      "stop": true,
+      "joints": {
+        "joint_yaw": 0.0,
+        "joint_roll": 0.0,
+        "joint_eye_left": 0.0,
+        "joint_eye_right": 0.0,
+        "joint_arm_left": 0.0,
+        "joint_arm_right": 0.0
+      }
+    },
+    "shy_windup": {
+      "name": "shy_windup",
+      "stop": true,
+      "joints": {
+        "joint_yaw": -0.04,
+        "joint_roll": 0.03,
+        "joint_eye_left": -0.015,
+        "joint_eye_right": -0.015,
+        "joint_arm_left": -0.08,
+        "joint_arm_right": 0.08
+      }
+    },
+    "wave_start": {
+      "name": "wave_start",
+      "stop": true,
+      "joints": {
+        "joint_yaw": 0.28,
+        "joint_roll": -0.16,
+        "joint_eye_left": 0.06,
+        "joint_eye_right": 0.06,
+        "joint_arm_left": -0.2,
+        "joint_arm_right": 0.75
+      }
+    },
+    "wave_high_1": {
+      "name": "wave_high_1",
+      "stop": true,
+      "joints": {
+        "joint_yaw": 0.28,
+        "joint_roll": -0.16,
+        "joint_eye_left": 0.05,
+        "joint_eye_right": 0.05,
+        "joint_arm_left": -0.26,
+        "joint_arm_right": 1.15
+      }
+    },
+    "wave_low_1": {
+      "name": "wave_low_1",
+      "stop": true,
+      "joints": {
+        "joint_yaw": 0.28,
+        "joint_roll": -0.16,
+        "joint_eye_left": 0.07,
+        "joint_eye_right": 0.07,
+        "joint_arm_left": -0.18,
+        "joint_arm_right": 0.68
+      }
+    },
+    "wave_high_2": {
+      "name": "wave_high_2",
+      "stop": true,
+      "joints": {
+        "joint_yaw": 0.28,
+        "joint_roll": -0.16,
+        "joint_eye_left": 0.05,
+        "joint_eye_right": 0.05,
+        "joint_arm_left": -0.26,
+        "joint_arm_right": 1.14
+      }
+    },
+    "wave_low_2": {
+      "name": "wave_low_2",
+      "stop": true,
+      "joints": {
+        "joint_yaw": 0.28,
+        "joint_roll": -0.16,
+        "joint_eye_left": 0.07,
+        "joint_eye_right": 0.07,
+        "joint_arm_left": -0.18,
+        "joint_arm_right": 0.68
+      }
+    },
+    "wave_high_3": {
+      "name": "wave_high_3",
+      "stop": true,
+      "joints": {
+        "joint_yaw": 0.28,
+        "joint_roll": -0.16,
+        "joint_eye_left": 0.05,
+        "joint_eye_right": 0.05,
+        "joint_arm_left": -0.26,
+        "joint_arm_right": 1.1
+      }
+    },
+    "wave_finish": {
+      "name": "wave_finish",
+      "stop": true,
+      "joints": {
+        "joint_yaw": 0.25,
+        "joint_roll": -0.13,
+        "joint_eye_left": 0.06,
+        "joint_eye_right": 0.06,
+        "joint_arm_left": -0.2,
+        "joint_arm_right": 0.72
+      }
+    },
+    "both_hands_head_bounce": {
+      "name": "both_hands_head_bounce",
+      "stop": true,
+      "joints": {
+        "joint_yaw": 0.22,
+        "joint_roll": -0.22,
+        "joint_eye_left": 0.04,
+        "joint_eye_right": 0.04,
+        "joint_arm_left": -0.55,
+        "joint_arm_right": 1.0
+      }
+    },
+    "return_start": {
+      "name": "return_start",
+      "stop": true,
+      "joints": {
+        "joint_yaw": 0.16,
+        "joint_roll": -0.1,
+        "joint_eye_left": 0.025,
+        "joint_eye_right": 0.025,
+        "joint_arm_left": -0.22,
+        "joint_arm_right": 0.52
+      }
+    },
+    "rest": {
+      "name": "rest",
+      "stop": true,
+      "joints": {
+        "joint_yaw": 0.0,
+        "joint_roll": 0.0,
+        "joint_eye_left": 0.0,
+        "joint_eye_right": 0.0,
+        "joint_arm_left": 0.0,
+        "joint_arm_right": 0.0
+      }
+    }
+  },
+  "timeline": [
+    {
+      "id": "wind_up",
+      "type": "transition",
+      "from": "ready",
+      "to": "shy_windup",
+      "duration_us": 600000
+    },
+    {
+      "id": "enter_wave",
+      "type": "transition",
+      "from": "shy_windup",
+      "to": "wave_start",
+      "duration_us": 800000
+    },
+    {
+      "id": "wave_up_1",
+      "type": "transition",
+      "from": "wave_start",
+      "to": "wave_high_1",
+      "duration_us": 400000
+    },
+    {
+      "id": "wave_down_1",
+      "type": "transition",
+      "from": "wave_high_1",
+      "to": "wave_low_1",
+      "duration_us": 400000
+    },
+    {
+      "id": "wave_up_2",
+      "type": "transition",
+      "from": "wave_low_1",
+      "to": "wave_high_2",
+      "duration_us": 400000
+    },
+    {
+      "id": "wave_down_2",
+      "type": "transition",
+      "from": "wave_high_2",
+      "to": "wave_low_2",
+      "duration_us": 400000
+    },
+    {
+      "id": "wave_up_3",
+      "type": "transition",
+      "from": "wave_low_2",
+      "to": "wave_high_3",
+      "duration_us": 400000
+    },
+    {
+      "id": "wave_settle",
+      "type": "transition",
+      "from": "wave_high_3",
+      "to": "wave_finish",
+      "duration_us": 400000
+    },
+    {
+      "id": "hands_and_head_bounce",
+      "type": "transition",
+      "from": "wave_finish",
+      "to": "both_hands_head_bounce",
+      "duration_us": 400000
+    },
+    {
+      "id": "begin_return",
+      "type": "transition",
+      "from": "both_hands_head_bounce",
+      "to": "return_start",
+      "duration_us": 500000
+    },
+    {
+      "id": "return_to_rest",
+      "type": "transition",
+      "from": "return_start",
+      "to": "rest",
+      "duration_us": 1300000
+    }
+  ]
+}

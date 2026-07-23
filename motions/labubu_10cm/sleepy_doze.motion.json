@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "motion_id": "sleepy_doze",
+  "robot_profile": {
+    "robot_id": "labubu_10cm",
+    "profile_hash": "dc51d58d9ee4a317aee0211d36719a29e97e214a9a90c8f18d8ae3cd453635a2"
+  },
+  "units": {"position": "radian", "time": "microsecond"},
+  "joint_order": [
+    "joint_yaw", "joint_roll", "joint_eye_left", "joint_eye_right",
+    "joint_arm_left", "joint_arm_right"
+  ],
+  "poses": {
+    "idle": {
+      "name": "idle", "stop": true,
+      "joints": {
+        "joint_yaw": 0.0, "joint_roll": 0.0,
+        "joint_eye_left": 0.0, "joint_eye_right": 0.0,
+        "joint_arm_left": 0.0, "joint_arm_right": 0.0
+      }
+    },
+    "drowsy_left": {
+      "name": "drowsy_left", "stop": false,
+      "joints": {
+        "joint_yaw": -0.08, "joint_roll": -0.16,
+        "joint_eye_left": -0.035, "joint_eye_right": -0.035,
+        "joint_arm_left": -0.12, "joint_arm_right": 0.1
+      }
+    },
+    "drowsy_right": {
+      "name": "drowsy_right", "stop": false,
+      "joints": {
+        "joint_yaw": 0.06, "joint_roll": 0.13,
+        "joint_eye_left": -0.03, "joint_eye_right": -0.03,
+        "joint_arm_left": -0.1, "joint_arm_right": 0.12
+      }
+    },
+    "asleep": {
+      "name": "asleep", "stop": true,
+      "joints": {
+        "joint_yaw": -0.1, "joint_roll": -0.24,
+        "joint_eye_left": -0.05, "joint_eye_right": -0.05,
+        "joint_arm_left": -0.08, "joint_arm_right": 0.07
+      }
+    },
+    "startled_awake": {
+      "name": "startled_awake", "stop": true,
+      "joints": {
+        "joint_yaw": 0.02, "joint_roll": -0.06,
+        "joint_eye_left": 0.03, "joint_eye_right": 0.03,
+        "joint_arm_left": -0.28, "joint_arm_right": 0.26
+      }
+    }
+  },
+  "timeline": [
+    {"id": "sleepy_drift_enter", "type": "transition", "from": "idle", "to": "drowsy_left", "duration_us": 800000},
+    {"id": "sleepy_drift", "type": "repeat", "between": ["drowsy_left", "drowsy_right"], "count": 2, "half_cycle_us": 2000000},
+    {"id": "sleepy_fall_asleep", "type": "transition", "from": "drowsy_left", "to": "asleep", "duration_us": 500000},
+    {"id": "sleepy_asleep_hold", "type": "hold", "pose": "asleep", "duration_us": 800000},
+    {"id": "sleepy_startle", "type": "transition", "from": "asleep", "to": "startled_awake", "duration_us": 180000},
+    {"id": "sleepy_awake_hold", "type": "hold", "pose": "startled_awake", "duration_us": 200000},
+    {"id": "sleepy_return", "type": "transition", "from": "startled_awake", "to": "idle", "duration_us": 600000}
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "motion_id": "annoyed_shaking_head",
+  "robot_profile": {
+    "robot_id": "labubu_10cm",
+    "profile_hash": "dc51d58d9ee4a317aee0211d36719a29e97e214a9a90c8f18d8ae3cd453635a2"
+  },
+  "units": {
+    "position": "radian",
+    "time": "microsecond"
+  },
+  "joint_order": [
+    "joint_yaw",
+    "joint_roll",
+    "joint_eye_left",
+    "joint_eye_right",
+    "joint_arm_left",
+    "joint_arm_right"
+  ],
+  "poses": {
+    "idle": {
+      "name": "idle",
+      "stop": true,
+      "joints": {
+        "joint_yaw": 0.0,
+        "joint_roll": -0.18,
+        "joint_eye_left": -0.04,
+        "joint_eye_right": -0.04,
+        "joint_arm_left": -1.2,
+        "joint_arm_right": 0.2
+      }
+    },
+    "shake_to_left": {
+      "name": "shake_to_left",
+      "stop": false,
+      "joints": {
+        "joint_yaw": -0.45,
+        "joint_roll": 0.18,
+        "joint_eye_left": 0.04,
+        "joint_eye_right": 0.04,
+        "joint_arm_left": -0.2,
+        "joint_arm_right": 0.75
+      }
+    },
+    "shake_to_right": {
+      "name": "shake_to_right",
+      "stop": false,
+      "joints": {
+        "joint_yaw": 0.45,
+        "joint_roll": 0.2,
+        "joint_eye_left": -0.02,
+        "joint_eye_right": -0.022,
+        "joint_arm_left": 0.0,
+        "joint_arm_right": 0.0
+      }
+    }
+  },
+  "timeline": [
+    {
+      "id": "segment_enter_shake",
+      "type": "transition",
+      "from": "idle",
+      "to": "shake_to_left",
+      "duration_us": 200000
+    },
+    {
+      "id": "segment_repeat_shake",
+      "type": "repeat",
+      "between":[
+        "shake_to_left",
+        "shake_to_right"
+      ],
+      "count": 3,
+      "half_cycle_us": 150000
+    },
+    {
+      "id":"segment_return_idle",
+      "type":"transition",
+      "from":"shake_to_left",
+      "to":"idle",
+      "duration_us": 250000
+    }
+  ]
+}
