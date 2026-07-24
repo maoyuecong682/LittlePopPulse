@@ -46,10 +46,18 @@ def load_robot_profile(path: str | Path) -> RobotProfile:
         profile_hash = build.get("urdf_sha256")
     if not isinstance(robot_id, str) or not isinstance(profile_hash, str):
         raise MotionCompileError("Robot Profile identity is incomplete")
+    active = data.get("active_joint_list")
+    if not isinstance(active, list):
+        active = [
+            name for name, spec in raw_joints.items()
+            if isinstance(spec, Mapping) and spec.get("control_mode", "active") == "active"
+        ]
     explicit_order = data.get("joint_order")
-    order = list(explicit_order) if isinstance(explicit_order, list) else list(raw_joints)
-    if not order or len(order) != len(set(order)) or set(order) != set(raw_joints):
-        raise MotionCompileError("Robot Profile joint_order must exactly cover joints")
+    order = list(explicit_order) if isinstance(explicit_order, list) else list(active)
+    if not order or len(order) != len(set(order)) or set(order) != set(active):
+        raise MotionCompileError(
+            "Robot Profile joint_order must exactly cover active_joint_list"
+        )
 
     result = {}
     for name in order:

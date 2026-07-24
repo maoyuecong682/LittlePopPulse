@@ -1,6 +1,6 @@
 # LittlePopPulse
 
-Labubu 10cm 六关节动作设计、连续轨迹编译、Blender 预览和伙伴命令闭环。
+Labubu 10cm 四自由度动作设计、mimic 机械联动、连续轨迹编译、Blender 预览和伙伴命令闭环。
 
 ## 当前成果
 
@@ -51,6 +51,17 @@ Labubu 10cm 六关节动作设计、连续轨迹编译、Blender 预览和伙伴
 
 脚本会在 Blender 中打开 `blender/labubu_10cm_scene.blend`，调用标准编译器生成临时执行文件，完成 Robot Profile、关节顺序、CRC32 和 SHA-256 验证后自动循环播放。Blender 选择最邻近的官方整数样本，不使用 F-Curve 重新插值。
 
+在 3D 视图右侧栏选择 `LittlePopPulse` 标签，可使用轻量动作面板：
+
+- 调整 `0.1×～3×` 预览速度；
+- 暂停并载入一个源 Pose；
+- 用显示最小/最大角度的滑条，在关节限位内微调四个 active joint；
+- 将修改保存回当前 `.motion.json`；
+- 选择 Timeline 动作段并修改段时长，Repeat 段还可修改重复次数；
+- 用新 Motion ID 将当前动作另存为新动作。
+
+如果右侧栏隐藏，按 `N` 显示。保存 Pose 后重新打开预览，以标准编译器生成更新后的完整轨迹。
+
 如果 Blender 不在默认路径：
 
 ```bash
@@ -71,7 +82,7 @@ code -r compiled/labubu_10cm/*.trajectory_model.json
 motion_id              动作 ID
 robot_profile_hash     机器人模型绑定哈希
 duration_us            编译后的实际时长
-joint_order            六关节固定顺序
+joint_order            四个 active joint 的固定顺序
 continuity             C2
 segments               连续轨迹段
 coefficients           每段每关节的六个五次多项式系数

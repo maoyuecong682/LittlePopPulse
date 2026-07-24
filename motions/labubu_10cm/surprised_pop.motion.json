@@ -5,70 +5,141 @@
     "robot_id": "labubu_10cm",
     "profile_hash": "dc51d58d9ee4a317aee0211d36719a29e97e214a9a90c8f18d8ae3cd453635a2"
   },
-  "units": {"position": "radian", "time": "microsecond"},
+  "units": {
+    "position": "radian",
+    "time": "microsecond"
+  },
   "joint_order": [
-    "joint_yaw", "joint_roll", "joint_eye_left", "joint_eye_right",
-    "joint_arm_left", "joint_arm_right"
+    "joint_yaw",
+    "joint_roll",
+    "joint_eye_left",
+    "joint_arm_left"
   ],
   "poses": {
     "idle": {
-      "name": "idle", "stop": true,
+      "name": "idle",
+      "stop": true,
       "joints": {
-        "joint_yaw": 0.0, "joint_roll": 0.0,
-        "joint_eye_left": 0.0, "joint_eye_right": 0.0,
-        "joint_arm_left": 0.0, "joint_arm_right": 0.0
+        "joint_yaw": 0.0,
+        "joint_roll": 0.0,
+        "joint_eye_left": 0.0,
+        "joint_arm_left": 0.0
       }
     },
     "danger_notice": {
-      "name": "danger_notice", "stop": false,
+      "name": "danger_notice",
+      "stop": false,
       "joints": {
-        "joint_yaw": 0.28, "joint_roll": 0.08,
-        "joint_eye_left": 0.08, "joint_eye_right": 0.08,
-        "joint_arm_left": -0.25, "joint_arm_right": 0.25
+        "joint_yaw": 0.28,
+        "joint_roll": 0.08,
+        "joint_eye_left": 0.08,
+        "joint_arm_left": -0.25
       }
     },
     "recoil": {
-      "name": "recoil", "stop": true,
+      "name": "recoil",
+      "stop": true,
       "joints": {
-        "joint_yaw": 0.48, "joint_roll": 0.18,
-        "joint_eye_left": 0.075, "joint_eye_right": 0.075,
-        "joint_arm_left": -1.05, "joint_arm_right": 1.05
+        "joint_yaw": 0.48,
+        "joint_roll": 0.18,
+        "joint_eye_left": 0.075,
+        "joint_arm_left": -1.05
       }
     },
     "tremble_left": {
-      "name": "tremble_left", "stop": false,
+      "name": "tremble_left",
+      "stop": false,
       "joints": {
-        "joint_yaw": -0.1, "joint_roll": -0.04,
-        "joint_eye_left": -0.02, "joint_eye_right": -0.02,
-        "joint_arm_left": -1.04, "joint_arm_right": 1.04
+        "joint_yaw": -0.1,
+        "joint_roll": -0.04,
+        "joint_eye_left": -0.02,
+        "joint_arm_left": -1.04
       }
     },
     "tremble_right": {
-      "name": "tremble_right", "stop": false,
+      "name": "tremble_right",
+      "stop": false,
       "joints": {
-        "joint_yaw": 0.22, "joint_roll": 0.08,
-        "joint_eye_left": 0.04, "joint_eye_right": 0.04,
-        "joint_arm_left": -1.1, "joint_arm_right": 1.1
+        "joint_yaw": 0.22,
+        "joint_roll": 0.08,
+        "joint_eye_left": 0.04,
+        "joint_arm_left": -1.1
       }
     },
     "frozen": {
-      "name": "frozen", "stop": true,
+      "name": "frozen",
+      "stop": true,
       "joints": {
-        "joint_yaw": 0.0, "joint_roll": 0.0,
-        "joint_eye_left": 0.09, "joint_eye_right": 0.09,
-        "joint_arm_left": -1.12, "joint_arm_right": 1.12
+        "joint_yaw": 0.0,
+        "joint_roll": 0.0,
+        "joint_eye_left": 0.09,
+        "joint_arm_left": -1.12
       }
     }
   },
   "timeline": [
-    {"id": "scared_notice", "type": "transition", "from": "idle", "to": "danger_notice", "duration_us": 250000},
-    {"id": "scared_recoil", "type": "transition", "from": "danger_notice", "to": "recoil", "duration_us": 200000},
-    {"id": "scared_recoil_hold", "type": "hold", "pose": "recoil", "duration_us": 200000},
-    {"id": "scared_tremble_enter", "type": "transition", "from": "recoil", "to": "tremble_right", "duration_us": 180000},
-    {"id": "scared_tremble", "type": "repeat", "between": ["tremble_right", "tremble_left"], "count": 3, "half_cycle_us": 180000},
-    {"id": "scared_right_hold", "type": "hold", "pose": "tremble_right", "duration_us": 300000},
-    {"id": "scared_freeze", "type": "transition", "from": "tremble_right", "to": "frozen", "duration_us": 120000},
-    {"id": "scared_frozen_hold", "type": "hold", "pose": "frozen", "duration_us": 2000000},
-    {"id": "scared_return", "type": "transition", "from": "frozen", "to": "idle", "duration_us": 900000}
+    {
+      "id": "scared_notice",
+      "type": "transition",
+      "from": "idle",
+      "to": "danger_notice",
+      "duration_us": 125000
+    },
+    {
+      "id": "scared_recoil",
+      "type": "transition",
+      "from": "danger_notice",
+      "to": "recoil",
+      "duration_us": 100000
+    },
+    {
+      "id": "scared_recoil_hold",
+      "type": "hold",
+      "pose": "recoil",
+      "duration_us": 100000
+    },
+    {
+      "id": "scared_tremble_enter",
+      "type": "transition",
+      "from": "recoil",
+      "to": "tremble_right",
+      "duration_us": 90000
+    },
+    {
+      "id": "scared_tremble",
+      "type": "repeat",
+      "between": [
+        "tremble_right",
+        "tremble_left"
+      ],
+      "count": 3,
+      "half_cycle_us": 90000
+    },
+    {
+      "id": "scared_right_hold",
+      "type": "hold",
+      "pose": "tremble_right",
+      "duration_us": 150000
+    },
+    {
+      "id": "scared_freeze",
+      "type": "transition",
+      "from": "tremble_right",
+      "to": "frozen",
+      "duration_us": 60000
+    },
+    {
+      "id": "scared_frozen_hold",
+      "type": "hold",
+      "pose": "frozen",
+      "duration_us": 1000000
+    },
+    {
+      "id": "scared_return",
+      "type": "transition",
+      "from": "frozen",
+      "to": "idle",
+      "duration_us": 450000
+    }
   ]
 }

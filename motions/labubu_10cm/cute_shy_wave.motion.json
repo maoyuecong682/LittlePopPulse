@@ -13,9 +13,7 @@
     "joint_yaw",
     "joint_roll",
     "joint_eye_left",
-    "joint_eye_right",
-    "joint_arm_left",
-    "joint_arm_right"
+    "joint_arm_left"
   ],
   "poses": {
     "ready": {
@@ -25,9 +23,7 @@
         "joint_yaw": 0.0,
         "joint_roll": 0.0,
         "joint_eye_left": 0.0,
-        "joint_eye_right": 0.0,
-        "joint_arm_left": 0.0,
-        "joint_arm_right": 0.0
+        "joint_arm_left": 0.0
       }
     },
     "shy_windup": {
@@ -37,9 +33,7 @@
         "joint_yaw": -0.04,
         "joint_roll": 0.03,
         "joint_eye_left": -0.015,
-        "joint_eye_right": -0.015,
-        "joint_arm_left": -0.08,
-        "joint_arm_right": 0.08
+        "joint_arm_left": -0.08
       }
     },
     "wave_start": {
@@ -49,9 +43,7 @@
         "joint_yaw": 0.28,
         "joint_roll": -0.16,
         "joint_eye_left": 0.06,
-        "joint_eye_right": 0.06,
-        "joint_arm_left": -0.2,
-        "joint_arm_right": 0.75
+        "joint_arm_left": -0.2
       }
     },
     "wave_high_1": {
@@ -61,9 +53,7 @@
         "joint_yaw": 0.28,
         "joint_roll": -0.16,
         "joint_eye_left": 0.05,
-        "joint_eye_right": 0.05,
-        "joint_arm_left": -0.26,
-        "joint_arm_right": 1.15
+        "joint_arm_left": -0.26
       }
     },
     "wave_low_1": {
@@ -73,9 +63,7 @@
         "joint_yaw": 0.28,
         "joint_roll": -0.16,
         "joint_eye_left": 0.07,
-        "joint_eye_right": 0.07,
-        "joint_arm_left": -0.18,
-        "joint_arm_right": 0.68
+        "joint_arm_left": -0.18
       }
     },
     "wave_high_2": {
@@ -85,9 +73,7 @@
         "joint_yaw": 0.28,
         "joint_roll": -0.16,
         "joint_eye_left": 0.05,
-        "joint_eye_right": 0.05,
-        "joint_arm_left": -0.26,
-        "joint_arm_right": 1.14
+        "joint_arm_left": -0.26
       }
     },
     "wave_low_2": {
@@ -97,9 +83,7 @@
         "joint_yaw": 0.28,
         "joint_roll": -0.16,
         "joint_eye_left": 0.07,
-        "joint_eye_right": 0.07,
-        "joint_arm_left": -0.18,
-        "joint_arm_right": 0.68
+        "joint_arm_left": -0.18
       }
     },
     "wave_high_3": {
@@ -109,9 +93,7 @@
         "joint_yaw": 0.28,
         "joint_roll": -0.16,
         "joint_eye_left": 0.05,
-        "joint_eye_right": 0.05,
-        "joint_arm_left": -0.26,
-        "joint_arm_right": 1.1
+        "joint_arm_left": -0.26
       }
     },
     "wave_finish": {
@@ -121,9 +103,7 @@
         "joint_yaw": 0.25,
         "joint_roll": -0.13,
         "joint_eye_left": 0.06,
-        "joint_eye_right": 0.06,
-        "joint_arm_left": -0.2,
-        "joint_arm_right": 0.72
+        "joint_arm_left": -0.2
       }
     },
     "both_hands_head_bounce": {
@@ -133,9 +113,7 @@
         "joint_yaw": 0.22,
         "joint_roll": -0.22,
         "joint_eye_left": 0.04,
-        "joint_eye_right": 0.04,
-        "joint_arm_left": -0.55,
-        "joint_arm_right": 1.0
+        "joint_arm_left": -0.55
       }
     },
     "return_start": {
@@ -145,9 +123,7 @@
         "joint_yaw": 0.16,
         "joint_roll": -0.1,
         "joint_eye_left": 0.025,
-        "joint_eye_right": 0.025,
-        "joint_arm_left": -0.22,
-        "joint_arm_right": 0.52
+        "joint_arm_left": -0.22
       }
     },
     "rest": {
@@ -157,9 +133,7 @@
         "joint_yaw": 0.0,
         "joint_roll": 0.0,
         "joint_eye_left": 0.0,
-        "joint_eye_right": 0.0,
-        "joint_arm_left": 0.0,
-        "joint_arm_right": 0.0
+        "joint_arm_left": 0.0
       }
     }
   },
@@ -169,77 +143,77 @@
       "type": "transition",
       "from": "ready",
       "to": "shy_windup",
-      "duration_us": 600000
+      "duration_us": 300000
     },
     {
       "id": "enter_wave",
       "type": "transition",
       "from": "shy_windup",
       "to": "wave_start",
-      "duration_us": 800000
+      "duration_us": 400000
     },
     {
       "id": "wave_up_1",
       "type": "transition",
       "from": "wave_start",
       "to": "wave_high_1",
-      "duration_us": 400000
+      "duration_us": 200000
     },
     {
       "id": "wave_down_1",
       "type": "transition",
       "from": "wave_high_1",
       "to": "wave_low_1",
-      "duration_us": 400000
+      "duration_us": 200000
     },
     {
       "id": "wave_up_2",
       "type": "transition",
       "from": "wave_low_1",
       "to": "wave_high_2",
-      "duration_us": 400000
+      "duration_us": 200000
     },
     {
       "id": "wave_down_2",
       "type": "transition",
       "from": "wave_high_2",
       "to": "wave_low_2",
-      "duration_us": 400000
+      "duration_us": 200000
     },
     {
       "id": "wave_up_3",
       "type": "transition",
       "from": "wave_low_2",
       "to": "wave_high_3",
-      "duration_us": 400000
+      "duration_us": 200000
     },
     {
       "id": "wave_settle",
       "type": "transition",
       "from": "wave_high_3",
       "to": "wave_finish",
-      "duration_us": 400000
+      "duration_us": 200000
     },
     {
       "id": "hands_and_head_bounce",
       "type": "transition",
       "from": "wave_finish",
       "to": "both_hands_head_bounce",
-      "duration_us": 400000
+      "duration_us": 200000
     },
     {
       "id": "begin_return",
       "type": "transition",
       "from": "both_hands_head_bounce",
       "to": "return_start",
-      "duration_us": 500000
+      "duration_us": 250000
     },
     {
       "id": "return_to_rest",
       "type": "transition",
       "from": "return_start",
       "to": "rest",
-      "duration_us": 1300000
+      "duration_us": 650000
     }
   ]
 }

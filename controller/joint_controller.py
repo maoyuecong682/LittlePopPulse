@@ -26,6 +26,10 @@ class JointLimitError(JointControlError):
     """Raised when a target is outside a joint's position limits."""
 
 
+class MimicJointControlError(JointControlError):
+    """Raised when a command tries to control a mechanically driven joint."""
+
+
 class JointInterface(Protocol):
     """Minimal backend contract used by JointController."""
 
@@ -44,7 +48,11 @@ class JointController:
         self.interface = interface
         self.description_path = Path(description_path)
         self.description = self._load_description()
-        self.joints: dict[str, dict] = self.description["joints"]
+        self.all_joints: dict[str, dict] = self.description["joints"]
+        self.active_joint_list = list(self.description["active_joint_list"])
+        self.joints: dict[str, dict] = {
+            name: self.all_joints[name] for name in self.active_joint_list
+        }
         self._values = {
             name: float(joint["default"])
             for name, joint in self.joints.items()
@@ -65,9 +73,28 @@ class JointController:
 
         if not isinstance(description.get("joints"), dict):
             raise JointControlError("Robot description must contain a joints object")
+        active = description.get("active_joint_list")
+        if (
+            not isinstance(active, list)
+            or len(active) != len(set(active))
+            or any(name not in description["joints"] for name in active)
+        ):
+            raise JointControlError(
+                "Robot description must contain a valid active_joint_list"
+            )
         return description
 ##验证关节值是否在限制范围内，并且返回一个新的字典
     def _validated_value(self, joint_name: str, value: float, clamp: bool) -> float:
+        if joint_name in self.all_joints:
+            mode = self.all_joints[joint_name].get("control_mode")
+            if mode == "mimic":
+                raise MimicJointControlError(
+                    "This joint is a mimic joint and cannot be controlled directly."
+                )
+            if mode == "fixed":
+                raise JointControlError(
+                    "This joint is fixed and cannot be controlled directly."
+                )
         if joint_name not in self.joints:
             raise UnknownJointError(f"Unknown controllable joint: {joint_name}")
         if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -114,9 +141,30 @@ class JointController:
         }
 
     def apply_validated_values(self, validated: Mapping[str, float]) -> None:
-        joint_specs = {name: self.joints[name] for name in validated}
-        self.interface.set_joint_values(validated, joint_specs)
-        self._values.update(validated)
+        next_active = self._values.copy()
+        next_active.update(validated)
+        expanded = dict(validated)
+
+        def resolve(name: str, trail: tuple[str, ...] = ()) -> float:
+            if name in next_active:
+                return next_active[name]
+            if name in trail:
+                raise JointControlError(f"Mimic cycle detected: {' -> '.join((*trail, name))}")
+            spec = self.all_joints[name]
+            if spec.get("control_mode") != "mimic":
+                raise JointControlError(f"Mimic source is not movable: {name}")
+            source = spec["mimic_source"]
+            return (
+                float(spec.get("multiplier", 1.0)) * resolve(source, (*trail, name))
+                + float(spec.get("offset", 0.0))
+            )
+
+        for name, spec in self.all_joints.items():
+            if spec.get("control_mode") == "mimic":
+                expanded[name] = resolve(name)
+        joint_specs = {name: self.all_joints[name] for name in expanded}
+        self.interface.set_joint_values(expanded, joint_specs)
+        self._values = next_active
 
     def apply_command(self, command: Mapping[str, object], *, clamp: bool = False) -> None:
         """Apply the canonical Behavior joint shape."""

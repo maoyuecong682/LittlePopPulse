@@ -5,60 +5,115 @@
     "robot_id": "labubu_10cm",
     "profile_hash": "dc51d58d9ee4a317aee0211d36719a29e97e214a9a90c8f18d8ae3cd453635a2"
   },
-  "units": {"position": "radian", "time": "microsecond"},
+  "units": {
+    "position": "radian",
+    "time": "microsecond"
+  },
   "joint_order": [
-    "joint_yaw", "joint_roll", "joint_eye_left", "joint_eye_right",
-    "joint_arm_left", "joint_arm_right"
+    "joint_yaw",
+    "joint_roll",
+    "joint_eye_left",
+    "joint_arm_left"
   ],
   "poses": {
     "idle": {
-      "name": "idle", "stop": true,
+      "name": "idle",
+      "stop": true,
       "joints": {
-        "joint_yaw": 0.0, "joint_roll": 0.0,
-        "joint_eye_left": 0.0, "joint_eye_right": 0.0,
-        "joint_arm_left": 0.0, "joint_arm_right": 0.0
+        "joint_yaw": 0.0,
+        "joint_roll": 0.0,
+        "joint_eye_left": 0.0,
+        "joint_arm_left": 0.0
       }
     },
     "notice_flash": {
-      "name": "notice_flash", "stop": false,
+      "name": "notice_flash",
+      "stop": false,
       "joints": {
-        "joint_yaw": 0.12, "joint_roll": 0.03,
-        "joint_eye_left": 0.08, "joint_eye_right": 0.08,
-        "joint_arm_left": -0.15, "joint_arm_right": 0.15
+        "joint_yaw": 0.12,
+        "joint_roll": 0.03,
+        "joint_eye_left": 0.08,
+        "joint_arm_left": -0.15
       }
     },
     "surprise_pop": {
-      "name": "surprise_pop", "stop": true,
+      "name": "surprise_pop",
+      "stop": true,
       "joints": {
-        "joint_yaw": -0.18, "joint_roll": 0.14,
-        "joint_eye_left": 0.085, "joint_eye_right": 0.085,
-        "joint_arm_left": -1.15, "joint_arm_right": 1.1
+        "joint_yaw": -0.18,
+        "joint_roll": 0.14,
+        "joint_eye_left": 0.085,
+        "joint_arm_left": -1.15
       }
     },
     "double_take": {
-      "name": "double_take", "stop": false,
+      "name": "double_take",
+      "stop": false,
       "joints": {
-        "joint_yaw": 0.22, "joint_roll": 0.06,
-        "joint_eye_left": 0.06, "joint_eye_right": 0.06,
-        "joint_arm_left": -0.85, "joint_arm_right": 0.8
+        "joint_yaw": 0.22,
+        "joint_roll": 0.06,
+        "joint_eye_left": 0.06,
+        "joint_arm_left": -0.85
       }
     },
     "amazed_hold": {
-      "name": "amazed_hold", "stop": true,
+      "name": "amazed_hold",
+      "stop": true,
       "joints": {
-        "joint_yaw": 0.08, "joint_roll": -0.12,
-        "joint_eye_left": 0.065, "joint_eye_right": 0.065,
-        "joint_arm_left": -0.82, "joint_arm_right": 0.88
+        "joint_yaw": 0.08,
+        "joint_roll": -0.12,
+        "joint_eye_left": 0.065,
+        "joint_arm_left": -0.82
       }
     }
   },
   "timeline": [
-    {"id": "surprise_notice", "type": "transition", "from": "idle", "to": "notice_flash", "duration_us": 180000},
-    {"id": "surprise_pop", "type": "transition", "from": "notice_flash", "to": "surprise_pop", "duration_us": 180000},
-    {"id": "surprise_pop_hold", "type": "hold", "pose": "surprise_pop", "duration_us": 350000},
-    {"id": "surprise_double_take", "type": "transition", "from": "surprise_pop", "to": "double_take", "duration_us": 200000},
-    {"id": "surprise_amazed", "type": "transition", "from": "double_take", "to": "amazed_hold", "duration_us": 250000},
-    {"id": "surprise_amazed_hold", "type": "hold", "pose": "amazed_hold", "duration_us": 450000},
-    {"id": "surprise_return", "type": "transition", "from": "amazed_hold", "to": "idle", "duration_us": 700000}
+    {
+      "id": "surprise_notice",
+      "type": "transition",
+      "from": "idle",
+      "to": "notice_flash",
+      "duration_us": 90000
+    },
+    {
+      "id": "surprise_pop",
+      "type": "transition",
+      "from": "notice_flash",
+      "to": "surprise_pop",
+      "duration_us": 90000
+    },
+    {
+      "id": "surprise_pop_hold",
+      "type": "hold",
+      "pose": "surprise_pop",
+      "duration_us": 175000
+    },
+    {
+      "id": "surprise_double_take",
+      "type": "transition",
+      "from": "surprise_pop",
+      "to": "double_take",
+      "duration_us": 100000
+    },
+    {
+      "id": "surprise_amazed",
+      "type": "transition",
+      "from": "double_take",
+      "to": "amazed_hold",
+      "duration_us": 125000
+    },
+    {
+      "id": "surprise_amazed_hold",
+      "type": "hold",
+      "pose": "amazed_hold",
+      "duration_us": 225000
+    },
+    {
+      "id": "surprise_return",
+      "type": "transition",
+      "from": "amazed_hold",
+      "to": "idle",
+      "duration_us": 350000
+    }
   ]
 }

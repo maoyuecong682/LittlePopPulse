@@ -52,7 +52,7 @@ class ManualPoseRobotAdapter:
         self.controller.set_joint_values(values, clamp=False)
 
     def get_joint_order(self) -> list[str]:
-        return list(self.controller.joint_controller.joints)
+        return list(self.controller.joint_controller.active_joint_list)
 
     def get_joint_limits(self) -> dict[str, JointPositionLimit]:
         result = {}

@@ -23,7 +23,7 @@ def main() -> None:
         )
     )
     profile_hash = description["_build"]["urdf_sha256"]
-    joint_order = list(description["joints"])
+    joint_order = list(description["active_joint_list"])
     sources = sorted(source_dir.glob("*.motion.json"))
     if len(sources) != 10:
         raise RuntimeError(f"Expected 10 motion sources, found {len(sources)}")

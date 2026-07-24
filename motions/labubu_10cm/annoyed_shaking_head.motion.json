@@ -13,21 +13,17 @@
     "joint_yaw",
     "joint_roll",
     "joint_eye_left",
-    "joint_eye_right",
-    "joint_arm_left",
-    "joint_arm_right"
+    "joint_arm_left"
   ],
   "poses": {
     "idle": {
       "name": "idle",
       "stop": true,
       "joints": {
-        "joint_yaw": 0.0,
-        "joint_roll": -0.18,
-        "joint_eye_left": -0.04,
-        "joint_eye_right": -0.04,
-        "joint_arm_left": -1.2,
-        "joint_arm_right": 0.2
+        "joint_yaw": 0.13463973999,
+        "joint_roll": -0.196721717715,
+        "joint_eye_left": -0.039999999106,
+        "joint_arm_left": -0.555691242218
       }
     },
     "shake_to_left": {
@@ -37,9 +33,7 @@
         "joint_yaw": -0.45,
         "joint_roll": 0.18,
         "joint_eye_left": 0.04,
-        "joint_eye_right": 0.04,
-        "joint_arm_left": -0.2,
-        "joint_arm_right": 0.75
+        "joint_arm_left": -0.2
       }
     },
     "shake_to_right": {
@@ -49,9 +43,7 @@
         "joint_yaw": 0.45,
         "joint_roll": 0.2,
         "joint_eye_left": -0.02,
-        "joint_eye_right": -0.022,
-        "joint_arm_left": 0.0,
-        "joint_arm_right": 0.0
+        "joint_arm_left": 0.0
       }
     }
   },
@@ -61,24 +53,24 @@
       "type": "transition",
       "from": "idle",
       "to": "shake_to_left",
-      "duration_us": 200000
+      "duration_us": 100000
     },
     {
       "id": "segment_repeat_shake",
       "type": "repeat",
-      "between":[
+      "between": [
         "shake_to_left",
         "shake_to_right"
       ],
       "count": 3,
-      "half_cycle_us": 150000
+      "half_cycle_us": 75000
     },
     {
-      "id":"segment_return_idle",
-      "type":"transition",
-      "from":"shake_to_left",
-      "to":"idle",
-      "duration_us": 250000
+      "id": "segment_return_idle",
+      "type": "transition",
+      "from": "shake_to_left",
+      "to": "idle",
+      "duration_us": 125000
     }
   ]
 }

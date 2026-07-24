@@ -24,18 +24,18 @@ position unit: radian
 time unit: microsecond
 ```
 
-固定关节顺序：
+固定 active joint 顺序：
 
 ```text
 1. joint_yaw
 2. joint_roll
 3. joint_eye_left
-4. joint_eye_right
-5. joint_arm_left
-6. joint_arm_right
+4. joint_arm_left
 ```
 
-每个 Pose 必须包含这 6 个关节，不能缺少，也不能增加不存在的关节。
+每个 Pose 必须包含这 4 个 active joint，不能缺少，也不能增加 mimic 或
+fixed joint。`joint_eye_right` 自动跟随 `joint_eye_left`；
+`joint_arm_right` 自动按 URDF multiplier 跟随 `joint_arm_left`。
 
 ## 3. 关节能力和安全设计范围
 
@@ -44,9 +44,7 @@ time unit: microsecond
 | `joint_yaw` | `[-1.5708, 1.5708]` | `[-0.65, 0.65]` | 左右转头、摇头、回避 |
 | `joint_roll` | `[-0.3491, 0.3491]` | `[-0.25, 0.25]` | 歪头、模拟身体左右扭动 |
 | `joint_eye_left` | `[-0.12, 0.12]` | `[-0.09, 0.09]` | 视线、怀疑、回避 |
-| `joint_eye_right` | `[-0.12, 0.12]` | `[-0.09, 0.09]` | 视线、怀疑、回避 |
 | `joint_arm_left` | `[-1.5708, 0]` | `[-1.25, 0]` | 左臂抬起；数值越负抬得越高 |
-| `joint_arm_right` | `[0, 1.5708]` | `[0, 1.25]` | 右臂抬起；数值越正抬得越高 |
 
 除非动作意图明确，不要长期使用 URDF 极限值。左右视觉方向最终以 Blender 预览为准。
 

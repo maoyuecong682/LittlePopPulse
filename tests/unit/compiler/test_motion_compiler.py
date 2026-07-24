@@ -56,8 +56,10 @@ class MotionCompilerTest(unittest.TestCase):
             (n, j) for n in nodes for j, kind in n.classifications.items()
             if kind == "pass_through"
         ]
-        self.assertTrue(pass_nodes)
-        self.assertTrue(any(n.velocities[j] != 0 for n, j in pass_nodes))
+        self.assertTrue(
+            all(n.velocities[j] != 0 for n, j in pass_nodes),
+            "Every classified pass-through node must have non-zero velocity",
+        )
         reverse = [
             (n, j) for n in nodes for j, kind in n.classifications.items()
             if kind == "reverse"

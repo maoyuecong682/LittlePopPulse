@@ -30,7 +30,7 @@ _temporary = None
 def _arguments() -> argparse.Namespace:
     arguments = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("motion", type=Path)
+    parser.add_argument("motions", type=Path, nargs="+")
     parser.add_argument("--description", type=Path, default=project_path("description"))
     parser.add_argument("--fps", type=int, default=30)
     parser.add_argument("--sample-rate", type=int, default=1000)
@@ -53,7 +53,7 @@ def _nearest_sample(samples, time_us: int):
 
 
 def install(
-    motion_path: Path,
+    motion_paths: list[Path],
     description_path: Path,
     fps: int,
     *,
@@ -68,18 +68,30 @@ def install(
     if not math.isfinite(playback_rate) or playback_rate <= 0.0:
         raise ValueError("Playback rate must be finite and positive")
     _temporary = tempfile.TemporaryDirectory(prefix="labubu_trajectory_preview_")
-    result = compile_motion(
-        description_path, motion_path, _temporary.name, sample_rate_hz=sample_rate_hz
-    )
     profile = load_robot_profile(description_path)
-    binary = verify_trajectory_binary(
-        result["trajectory_binary_path"],
-        robot_profile_hash=profile.profile_hash,
-        joint_order=profile.joint_order,
-    )
+    tracks = []
+    elapsed_us = 0
+    for motion_path in motion_paths:
+        result = compile_motion(
+            description_path, motion_path, _temporary.name, sample_rate_hz=sample_rate_hz
+        )
+        binary = verify_trajectory_binary(
+            result["trajectory_binary_path"],
+            robot_profile_hash=profile.profile_hash,
+            joint_order=profile.joint_order,
+        )
+        tracks.append(
+            {
+                "motion_id": motion_path.name.removesuffix(".motion.json"),
+                "start_us": elapsed_us,
+                "header": binary["header"],
+                "samples": binary["samples"],
+            }
+        )
+        elapsed_us += binary["header"]["duration_us"]
+
     controller = create_blender_controller(description_path)
-    header, samples = binary["header"], binary["samples"]
-    _runtime = (header, samples, controller, fps, playback_rate, loop)
+    _runtime = (tracks, elapsed_us, controller, fps, playback_rate, loop)
 
     for handler in tuple(bpy.app.handlers.frame_change_post):
         if getattr(handler, _HANDLER_TAG, False):
@@ -87,8 +99,8 @@ def install(
 
     def apply_preview(scene, _depsgraph=None) -> None:
         (
-            active_header,
-            active_samples,
+            active_tracks,
+            playlist_duration,
             active_controller,
             preview_fps,
             active_playback_rate,
@@ -98,11 +110,24 @@ def install(
             (scene.frame_current - scene.frame_start)
             * 1_000_000
             * active_playback_rate
+            * scene.get("lpp_speed", 1.0)
             / preview_fps
         )
-        duration = active_header["duration_us"]
-        time_us = time_us % duration if should_loop and duration else min(max(time_us, 0), duration)
-        sample = _nearest_sample(active_samples, time_us)
+        time_us = (
+            time_us % playlist_duration
+            if should_loop and playlist_duration
+            else min(max(time_us, 0), playlist_duration)
+        )
+        track = active_tracks[-1]
+        for candidate in active_tracks:
+            if time_us < candidate["start_us"] + candidate["header"]["duration_us"]:
+                track = candidate
+                break
+        track_time_us = min(
+            time_us - track["start_us"], track["header"]["duration_us"]
+        )
+        active_header = track["header"]
+        sample = _nearest_sample(track["samples"], track_time_us)
         active_controller.set_joint_values(
             {
                 name: sample["positions"][index] / active_header["position_scale"]
@@ -116,16 +141,19 @@ def install(
     scene.render.fps, scene.render.fps_base = fps, 1.0
     scene.frame_start = 0
     scene.frame_end = math.ceil(
-        header["duration_us"] * fps / (1_000_000 * playback_rate)
+        elapsed_us * fps / (1_000_000 * playback_rate)
     )
     scene.frame_set(0)
+    from blender.motion_editor_ui import register as register_motion_editor
+
+    register_motion_editor(controller, motion_paths[0] if len(motion_paths) == 1 else None)
     return scene.frame_end
 
 
 def main() -> None:
     args = _arguments()
     final_frame = install(
-        args.motion.resolve(),
+        [motion.resolve() for motion in args.motions],
         args.description.resolve(),
         args.fps,
         sample_rate_hz=args.sample_rate,
@@ -135,7 +163,8 @@ def main() -> None:
     if args.autoplay and bpy.context.screen is not None:
         bpy.ops.screen.animation_play()
     print(
-        f"Compiled integer preview ready: {args.motion} | frames 0-{final_frame} | "
+        f"Compiled integer preview ready: {len(args.motions)} motion(s) | "
+        f"frames 0-{final_frame} | "
         f"{args.fps} FPS | loop={args.loop}"
     )
 

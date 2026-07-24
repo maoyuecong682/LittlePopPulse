@@ -45,7 +45,7 @@ class MotionPlayer:
     def _identity(self) -> tuple[str, list[str]]:
         description = self.joint_controller.description
         profile_hash = description.get("_build", {}).get("urdf_sha256")
-        joint_order = list(description.get("joints", {}))
+        joint_order = list(description.get("active_joint_list", ()))
         if not isinstance(profile_hash, str) or not joint_order:
             raise MotionPlaybackError("Joint controller has an incomplete Robot Description")
         return profile_hash, joint_order

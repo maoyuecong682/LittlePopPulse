@@ -289,7 +289,10 @@ def main() -> None:
     description = _load_json(args.description)
     build_png(
         models,
-        description["joints"],
+        {
+            name: description["joints"][name]
+            for name in description["active_joint_list"]
+        },
         args.png_output,
         svg_output=args.output,
     )

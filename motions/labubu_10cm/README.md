@@ -2,7 +2,8 @@
 
 ## 1. 最小工作总结
 
-已为 Labubu 10cm 完成 10 个六关节动作，并完成从关键姿态设计到连续执行轨迹的完整流程：
+已为 Labubu 10cm 完成 10 个四自由度动作；两个 mimic joint 由 controller
+依据 URDF 机械关系自动联动，并完成从关键姿态设计到连续执行轨迹的完整流程：
 
 ```text
 Motion Authoring 1.0 动作源 JSON
